@@ -1,0 +1,162 @@
+{
+  "candidate_llm_international_work_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_large_company_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_client_facing_role": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_required_management_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_client_facing_role": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_has_publications": {
+    "0": 0,
+    "1": 1
+  },
+  "candidate_llm_seniority_level": {
+    "Intern": 0,
+    "Junior": 1,
+    "Mid": 2,
+    "Senior": 3
+  },
+  "candidate_llm_has_linkedin": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_highest_diploma": {
+    "Bachelor": 0,
+    "High School": 1,
+    "Master": 2,
+    "MBA": 3,
+    "PhD": 4
+  },
+  "job_llm_required_contract_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_freelance_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_seniority_level": {
+    "Intern": 0,
+    "Junior": 1,
+    "Mid": 2,
+    "Senior": 3
+  },
+  "candidate_contract_type": {
+    "fixed-term;freelance": 0,
+    "fixed-term;freelance;permanent": 1,
+    "fixed-term;permanent": 2,
+    "freelance": 3,
+    "freelance;permanent": 4,
+    "internship": 5,
+    "permanent": 6
+  },
+  "job_llm_is_large_company": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_required_lowest_diploma": {
+    "Bachelor": 0,
+    "High School": 1,
+    "Master": 2,
+    "PhD": 3
+  },
+  "candidate_llm_has_patents": {
+    "0": 0,
+    "1": 1
+  },
+  "candidate_llm_multiple_degrees": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_remote_possible": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_ongoing_education": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_entrepreneurial_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "job_contract_type": {
+    "fixed-term": 0,
+    "freelance": 1,
+    "permanent": 2
+  },
+  "job_llm_is_startup": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_required_freelance_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_required_leadership_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_startup_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_contract_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_volunteer_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "job_llm_required_international_work_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_remote_work_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_has_portfolio_or_github_or_website": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_from_top_university": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_management_experience": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_graduation_recency": {
+    "0-2": 0,
+    "10-15": 1,
+    "15-20": 2,
+    "2-5": 3,
+    "20-30": 4,
+    "5-10": 5,
+    ">=30": 6
+  },
+  "candidate_llm_participated_in_competitions": {
+    "False": 0,
+    "True": 1
+  },
+  "candidate_llm_leadership_experience": {
+    "False": 0,
+    "True": 1
+  }
+}
