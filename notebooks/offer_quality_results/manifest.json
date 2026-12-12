@@ -1,0 +1,64 @@
+{
+  "status": "exploratory_not_independent",
+  "horizon_days": 90,
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "cohort_n": 30264,
+  "offers": 631,
+  "trees_stage": 500,
+  "seeds": {
+    "offer": 262,
+    "stage": 42
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "catboost": "1.2.8",
+    "scipy": "1.17.0"
+  },
+  "original_runs": {
+    "metrics.csv": "stability: selected configurations only (4 threads)",
+    "calibration.csv": "stability: baseline CB and LR only",
+    "regularization_ci.csv": "stability: candidate cluster bootstrap, 500 replications",
+    "ablation_summary.csv": "stability: macro average of each external fold",
+    "stage_increment.csv": "stage increment: matched direct vs augmented (3 threads); missing group fold 3 replayed during preparation",
+    "stage_increment_ci.csv": "stage increment: conditional clustered bootstrap, 300 replications; group fold 3 replayed",
+    "cohorts.csv": "joint primary RF500",
+    "exclusions.csv": "joint primary RF500",
+    "stage_quality.csv": "joint primary RF500, raw stage and dummy"
+  },
+  "source_sha256": {
+    "offer_dataset.py": "a21155290c78f160fa621ec0e8baa819875cf65fdeb83f776c47d4c35e1c5ced",
+    "offer_split.py": "7a6dfe1ccd710c9d92849f5cbc89f97fdc7511f2f09d862cc25296ddaccfab46",
+    "offer_features.py": "81d0ce485db1d46d16b74f600a9be4c11f1f176c806279b6fbcab8e97d98f671",
+    "offer_training.py": "a38a76c5dd6ef3eeff54b9118d16016684b6c306d236aa1aaeb212aeca6a7439",
+    "dataset.py": "77eea5c9297d2e25c153adc6d2ee7f9f18b6da91a2ae03019179a61a1dc07313",
+    "compact_dataset.py": "11ad0386c9566e913ed774bf03f81b1d660eddd00fe7eec5e8469f79cce94455"
+  },
+  "input_sha256": {
+    "candidates.csv": "4328ceb1678757ce19b62105e97cca70759f38c332bef13cf9746badbbf3f692",
+    "jobs.csv": "5bcd9e4379e558b98418e2242d321757612a96887b934e0d3ece6eb4a9952628",
+    "history.csv": "0348bb0017156a91fe40fdd4346846982587940a0796dae3941da55312ade2a3"
+  },
+  "artifacts_unchanged": true,
+  "result_sha256": {
+    "ablation_summary.csv": "2343bd7d68f9894ded8904dfba45768836ce0266e36b135190ad76dee139300a",
+    "calibration.csv": "485b7d43f458524a8a911d39c07b2bfc195011c1ebbc09263ba43eb2be613247",
+    "cohorts.csv": "9751ab60119c25533463dcb00c6a5c0f458304662f62c87410fc3e26ec4ff3a0",
+    "exclusions.csv": "9bc49fb8eb8bbf47f82d404826c2fb63c231fe7251f73961cbd204d49752e5ca",
+    "metrics.csv": "42fb1c077c458a87d951d6b740cd4b26351ed549d513651c34daa0c1be44b7a3",
+    "regularization_ci.csv": "ae58bc3a3c9acc03f9cba27b76b1ca6cfda6931395c3a94e2486cba8906475ce",
+    "stage_increment.csv": "84919e33f79857d8326a4539cc6585015dc7cef11d718e8d77786573a191227e",
+    "stage_increment_ci.csv": "7d6290042b8cfd2f8386281ca08225d913c81d3a56747cab81e166081659d511",
+    "stage_quality.csv": "ed6f09b79411f4a8df1fa82e77e1eebc85328d4d89a94e0806fc838042648804"
+  }
+}
