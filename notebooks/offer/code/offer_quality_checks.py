@@ -8,7 +8,8 @@ import pandas as pd
 from offer_quality import load_cohort, make_time_fold, make_group_folds, HORIZON, OUTER_YEARS
 
 ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT/'offer_quality_results'
+RESULTS = ROOT.parent/'results'
+TEAM_NOTEBOOKS = ROOT.parent.parent
 
 
 def check_results():
@@ -40,7 +41,8 @@ def check_results():
         np.testing.assert_allclose(g[g.scheme.eq('group')].ap.mean(),ab.loc[name,'group_ap'],rtol=0,atol=1e-12)
         np.testing.assert_allclose(g[g.scheme.eq('temporal') & g.fold.le(2023)].ap.mean(),ab.loc[name,'temporal_ap'],rtol=0,atol=1e-12)
     for name,expected in meta['source_sha256'].items():
-        actual = hashlib.sha256((ROOT/name).read_text(encoding='utf-8').encode()).hexdigest()
+        source_dir = TEAM_NOTEBOOKS if name in ('dataset.py','compact_dataset.py') else ROOT
+        actual = hashlib.sha256((source_dir/name).read_text(encoding='utf-8').encode()).hexdigest()
         if actual!=expected:
             print(f'ВНИМАНИЕ: {name} отличается от версии исследования; точное воспроизведение не подтверждено')
     print('OK: целостность агрегатов, полнота основных фолдов, сопоставимость выборок и метрик.')

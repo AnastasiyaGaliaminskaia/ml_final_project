@@ -16,8 +16,9 @@ from scipy.special import expit, logit
 
 BASE_DIR = Path(__file__).resolve().parent
 NOTEBOOKS = BASE_DIR.parent / 'notebooks'
-if str(NOTEBOOKS) not in sys.path:
-    sys.path.insert(0, str(NOTEBOOKS))
+OFFER_CODE = NOTEBOOKS / 'offer' / 'code'
+if str(OFFER_CODE) not in sys.path:
+    sys.path.insert(0, str(OFFER_CODE))
 from offer_features import PROFILE_FIELDS, EXTENDED_PROFILE_FIELDS, _labels
 from offer_training import make_input
 
@@ -110,7 +111,7 @@ class ResearchOfferPredictor:
         if self.metadata['schema_version']!=1 or self.metadata['model_version'] != MODEL_VERSION:
             raise ValueError('Неизвестная версия модели')
         for name,expected in self.metadata['feature_source_sha256'].items():
-            actual=hashlib.sha256((NOTEBOOKS/name).read_text(encoding='utf-8').encode('utf-8')).hexdigest()
+            actual=hashlib.sha256((OFFER_CODE/name).read_text(encoding='utf-8').encode('utf-8')).hexdigest()
             if actual!=expected:
                 raise ValueError(f'Изменился исходник признаков {name}; требуется совместимый экспорт модели')
         for name,expected in self.metadata['sha256'].items():

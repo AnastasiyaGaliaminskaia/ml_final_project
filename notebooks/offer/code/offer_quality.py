@@ -7,6 +7,7 @@
 from __future__ import annotations
 from collections import Counter
 from pathlib import Path
+import sys
 import numpy as np
 import pandas as pd
 from scipy.special import logit
@@ -20,6 +21,10 @@ from threadpoolctl import threadpool_limits
 from offer_dataset import load_jth, prepare_offer_targets, OFFER_COLUMNS
 from offer_split import assemble_candidate_job_data
 from offer_training import make_input, make_preprocessor, evaluate, skill_coverage_scores
+# Общие модули части 1 остаются в notebooks/.
+TEAM_NOTEBOOKS = Path(__file__).resolve().parents[2]
+if str(TEAM_NOTEBOOKS) not in sys.path:
+    sys.path.insert(0, str(TEAM_NOTEBOOKS))
 from dataset import MATCH_PAIRS, PROFESSIONAL_CATEGORIES, _tokens, _safe_col_name
 from compact_dataset import _range_to_number
 SEED = 262
