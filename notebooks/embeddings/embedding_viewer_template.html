@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Эмбеддинги резюме и вакансий — 3D</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --text:#e6e6e6; --muted:#9aa3b2; --cand:#4ea1ff; --job:#ff9f43; --hit:#3ddc84; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; display:flex; height:100vh; overflow:hidden; }
+  #panel { width:330px; min-width:330px; background:var(--panel); padding:14px 16px; overflow-y:auto; border-right:1px solid #262b36; }
+  #panel h1 { font-size:15px; margin:0 0 4px; }
+  #panel .sub { color:var(--muted); font-size:12px; margin-bottom:12px; }
+  fieldset { border:1px solid #2a303c; border-radius:8px; margin:0 0 12px; padding:8px 10px 10px; }
+  legend { color:var(--muted); font-size:12px; padding:0 4px; }
+  label { display:flex; align-items:center; gap:8px; margin:4px 0; cursor:pointer; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; margin-top:6px; }
+  .val { font-variant-numeric: tabular-nums; color:#fff; font-weight:600; }
+  input[type=range] { width:100%; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  select { width:100%; background:#0f1115; color:var(--text); border:1px solid #2a303c; border-radius:6px; padding:4px; }
+  .cl { display:grid; grid-template-columns:auto 12px 1fr auto; gap:6px; align-items:center; margin:2px 0; font-size:12px; }
+  .cl .n { color:var(--muted); font-variant-numeric: tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  td { padding:2px 0; } td:last-child { text-align:right; color:#fff; }
+  #wrap { flex:1; position:relative; }
+  canvas { width:100%; height:100%; display:block; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  #hint { position:absolute; right:12px; bottom:10px; color:var(--muted); font-size:12px; background:rgba(15,17,21,.7); padding:4px 8px; border-radius:6px; }
+  .btns { display:flex; gap:6px; margin-top:8px; }
+  button { flex:1; background:#232835; color:var(--text); border:1px solid #2f3646; border-radius:6px; padding:5px; cursor:pointer; }
+  button:hover { background:#2b3242; }
+  .note { color:var(--muted); font-size:11.5px; margin-top:6px; }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>Резюме и вакансии в пространстве навыков</h1>
+  <div class="sub" id="meta"></div>
+
+  <fieldset>
+    <legend>Что показывать</legend>
+    <label><input type="checkbox" id="showCand" checked><span class="dot" style="background:var(--cand)"></span>Резюме</label>
+    <label><input type="checkbox" id="showJob" checked><span class="dot" style="background:var(--job)"></span>Вакансии</label>
+    <div class="row"><span>Раскраска</span></div>
+    <select id="colorMode">
+      <option value="cluster">по кластеру</option>
+      <option value="type">по типу (резюме / вакансия)</option>
+      <option value="interview">выделить тех, у кого было собеседование</option>
+      <option value="spont">резюме: самостоятельный отклик vs агентство</option>
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Дата прогноза и окна жизни</legend>
+    <div class="row"><span>Дата прогноза</span><span class="val" id="dateVal"></span></div>
+    <input type="range" id="date">
+    <div class="row"><span>Окно жизни резюме</span><span class="val" id="cwVal"></span></div>
+    <input type="range" id="cw" min="7" max="2920" step="1" value="365">
+    <div class="row"><span>Окно жизни вакансий</span><span class="val" id="jwVal"></span></div>
+    <input type="range" id="jw" min="7" max="2920" step="1" value="180">
+    <div class="note">Показываются резюме и вакансии, созданные в интервале (дата прогноза − окно; дата прогноза].</div>
+    <div class="btns"><button id="play">▶ Прокрутить время</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Вид</legend>
+    <div class="row"><span>Размер точки</span><span class="val" id="psVal"></span></div>
+    <input type="range" id="ps" min="1" max="6" step="0.5" value="2">
+    <div class="row"><span>Прозрачность</span><span class="val" id="opVal"></span></div>
+    <input type="range" id="op" min="0.05" max="1" step="0.05" value="0.45">
+    <label><input type="checkbox" id="rotate">Автовращение</label>
+    <label><input type="checkbox" id="axes" checked>Оси</label>
+    <label><input type="checkbox" id="centroids" checked>Центры облаков (крупные точки)</label>
+    <label><input type="checkbox" id="clLabels" checked>Подписи кластеров</label>
+    <div class="btns"><button id="reset">Сбросить вид</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Кластеры (резюме / вакансии в окне)</legend>
+    <div class="btns" style="margin-top:0;margin-bottom:6px"><button id="clAll">Все</button><button id="clNone">Ни одного</button></div>
+    <div id="clList"></div>
+    <div class="note">Подпись — категория «самой средней» вакансии кластера (ближайшей к его центру). Наведи на строку, чтобы увидеть топ-навыки.</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>В окне сейчас</legend>
+    <table id="stats"></table>
+    <div class="note">Расстояние центров и косинус считаются в полном пространстве эмбеддингов (а не по 3D-проекции).</div>
+  </fieldset>
+</div>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div id="hint">Перетаскивание — вращение · колесо — масштаб · Shift+перетаскивание — сдвиг</div>
+</div>
+
+<script>
+/*__DATA__*/
+
+(function () {
+  const D = DATA;
+  const N = D.type.length;
+  const DAY0 = Date.UTC(...D.day0.split("-").map((v, i) => i === 1 ? v - 1 : +v));
+  const fmt = d => new Date(DAY0 + d * 864e5).toISOString().slice(0, 10);
+  const $ = id => document.getElementById(id);
+
+  $("meta").textContent = `${D.nCand.toLocaleString("ru")} резюме · ${D.nJob.toLocaleString("ru")} вакансий · ` +
+    `3 компоненты объясняют ${(D.explained3 * 100).toFixed(1)}% дисперсии эмбеддингов (размерность ${D.dim})`;
+
+  // Нормировка координат в куб [-1, 1].
+  let mx = [0, 0, 0], sc = 0;
+  for (let k = 0; k < 3; k++) { let s = 0; for (let i = 0; i < N; i++) s += D.xyz[3 * i + k]; mx[k] = s / N; }
+  for (let i = 0; i < 3 * N; i++) { const a = Math.abs(D.xyz[i] - mx[i % 3]); if (a > sc) sc = a; }
+  const P = new Float32Array(3 * N);
+  for (let i = 0; i < 3 * N; i++) P[i] = (D.xyz[i] - mx[i % 3]) / sc;
+
+  const dmin = Math.min(...D.day), dmax = Math.max(...D.day);
+  const dateEl = $("date");
+  dateEl.min = dmin; dateEl.max = dmax; dateEl.step = 1;
+  dateEl.value = D.defaultDay ?? dmax;
+
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = window.devicePixelRatio || 1;
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  let yaw = 0.7, pitch = -0.35, zoom = 1, panX = 0, panY = 0;
+  function project(x, y, z) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
+    const y2 = cp * y - sp * z1, z2 = sp * y + cp * z1;
+    const persp = 3 / (3 + z2);
+    const s = Math.min(W, H) * 0.42 * zoom * persp;
+    return [W / 2 + panX + x1 * s, H / 2 + panY - y2 * s, z2];
+  }
+
+  const PALETTE = ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948","#b07aa1","#ff9da7",
+    "#9c755f","#bab0ac","#86bcb6","#d37295","#fabfd2","#b6992d","#499894","#a0cbe8","#ffbe7d","#8cd17d","#f1ce63","#d4a6c8"];
+  const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+  const K = D.clusters.length;
+  const clOn = new Array(K).fill(true);
+  // 3D-центр каждого кластера (по всем точкам) — место подписи.
+  const clC = Array.from({ length: K }, () => [0, 0, 0, 0]);
+  for (let i = 0; i < N; i++) { const c = clC[D.cluster[i]]; c[0] += P[3*i]; c[1] += P[3*i+1]; c[2] += P[3*i+2]; c[3]++; }
+  clC.forEach(c => { for (let k = 0; k < 3; k++) c[k] /= c[3] || 1; });
+
+  $("clList").innerHTML = D.clusters.map((c, k) =>
+    `<label class="cl" title="${c.skills}"><input type="checkbox" data-k="${k}" checked>` +
+    `<span class="dot" style="background:${PALETTE[k % PALETTE.length]}"></span><span>${c.label}</span>` +
+    `<span class="n" id="cln${k}"></span></label>`).join("");
+  $("clList").addEventListener("change", e => { clOn[+e.target.dataset.k] = e.target.checked; lastKey = ""; draw(); });
+  const setAll = v => { clOn.fill(v); document.querySelectorAll("#clList input").forEach(x => x.checked = v); lastKey = ""; draw(); };
+  $("clAll").addEventListener("click", () => setAll(true));
+  $("clNone").addEventListener("click", () => setAll(false));
+
+  const COLORS = { cand: [78, 161, 255], job: [255, 159, 67], hit: [61, 220, 132], dim: [120, 128, 140], spont: [255, 92, 138] };
+
+  function visible() {
+    const f = +dateEl.value, cw = +$("cw").value, jw = +$("jw").value;
+    const sc = $("showCand").checked, sj = $("showJob").checked;
+    const idx = [];
+    for (let i = 0; i < N; i++) {
+      const isJob = D.type[i] === 1, d = D.day[i];
+      if (isJob ? !sj : !sc) continue;
+      if (!clOn[D.cluster[i]]) continue;
+      const w = isJob ? jw : cw;
+      if (d <= f && d > f - w) idx.push(i);
+    }
+    return idx;
+  }
+
+  function colorOf(i, mode) {
+    const isJob = D.type[i] === 1;
+    if (mode === "type") return isJob ? COLORS.job : COLORS.cand;
+    if (mode === "cluster") return hex(PALETTE[D.cluster[i] % PALETTE.length]);
+    if (mode === "interview") return D.hit[i] ? COLORS.hit : (isJob ? [150, 110, 70] : COLORS.dim);
+    if (mode === "spont") return isJob ? [110, 90, 70] : (D.spont[i] ? COLORS.spont : COLORS.cand);
+    return COLORS.dim;
+  }
+
+  function drawAxes() {
+    const o = project(0, 0, 0);
+    [["PC1", 1, 0, 0], ["PC2", 0, 1, 0], ["PC3", 0, 0, 1]].forEach(([n, x, y, z]) => {
+      const p = project(x, y, z);
+      ctx.strokeStyle = "rgba(200,200,210,.35)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ctx.fillStyle = "rgba(200,200,210,.7)"; ctx.font = "11px system-ui"; ctx.fillText(n, p[0] + 4, p[1] - 4);
+    });
+  }
+
+  function centroid(ids) {
+    // В полном пространстве (D.full: N x dim, int8 * scale) и в 3D.
+    const dim = D.dim, c = new Float64Array(dim), c3 = [0, 0, 0];
+    for (const i of ids) {
+      for (let k = 0; k < dim; k++) c[k] += D.full[i * dim + k];
+      for (let k = 0; k < 3; k++) c3[k] += P[3 * i + k];
+    }
+    const n = ids.length || 1;
+    for (let k = 0; k < dim; k++) c[k] /= n;
+    return { c, c3: c3.map(v => v / n) };
+  }
+
+  function stats(ids) {
+    const cand = ids.filter(i => D.type[i] === 0), job = ids.filter(i => D.type[i] === 1);
+    const rows = [
+      ["Резюме в окне", cand.length.toLocaleString("ru")],
+      ["  из них с собеседованием", cand.length ? (100 * cand.filter(i => D.hit[i]).length / cand.length).toFixed(1) + "%" : "—"],
+      ["  самостоятельный отклик", cand.length ? (100 * cand.filter(i => D.spont[i]).length / cand.length).toFixed(1) + "%" : "—"],
+      ["Вакансий в окне", job.length.toLocaleString("ru")],
+      ["  из них с собеседованием", job.length ? (100 * job.filter(i => D.hit[i]).length / job.length).toFixed(1) + "%" : "—"],
+    ];
+    let cents = null;
+    if (cand.length && job.length) {
+      const a = centroid(cand), b = centroid(job);
+      let dot = 0, na = 0, nb = 0, d2 = 0;
+      for (let k = 0; k < D.dim; k++) { dot += a.c[k] * b.c[k]; na += a.c[k] ** 2; nb += b.c[k] ** 2; d2 += (a.c[k] - b.c[k]) ** 2; }
+      rows.push(["Расстояние центров", Math.sqrt(d2 * D.scale * D.scale).toFixed(3)]);
+      rows.push(["Косинус центров", (dot / Math.sqrt(na * nb)).toFixed(3)]);
+      cents = [a.c3, b.c3];
+    }
+    const cnt = Array.from({ length: K }, () => [0, 0]);
+    for (const i of ids) cnt[D.cluster[i]][D.type[i]]++;
+    cnt.forEach((c, k) => { $("cln" + k).textContent = `${c[0]} / ${c[1]}`; });
+    $("stats").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+    return cents;
+  }
+
+  let lastIds = [], lastKey = "";
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    const key = [dateEl.value, $("cw").value, $("jw").value, $("showCand").checked, $("showJob").checked].join("|");
+    if (key !== lastKey) { lastIds = visible(); lastKey = key; lastCents = stats(lastIds); }
+    if ($("axes").checked) drawAxes();
+    const mode = $("colorMode").value, ps = +$("ps").value, op = +$("op").value;
+    // Сначала «фоновые» точки, затем выделенные — чтобы выделение было видно.
+    const order = (mode === "type" || mode === "cluster") ? lastIds :
+      lastIds.slice().sort((i, j) => (mode === "interview" ? D.hit[i] - D.hit[j] : D.spont[i] - D.spont[j]));
+    for (const i of order) {
+      const [x, y] = project(P[3 * i], P[3 * i + 1], P[3 * i + 2]);
+      const c = colorOf(i, mode);
+      const s = D.type[i] === 1 ? ps * 1.6 : ps;   // вакансий меньше — рисуем крупнее
+      ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${D.type[i] === 1 ? Math.min(1, op * 1.6) : op})`;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    if ($("centroids").checked && lastCents) {
+      [[lastCents[0], COLORS.cand], [lastCents[1], COLORS.job]].forEach(([p, c]) => {
+        const [x, y] = project(...p);
+        ctx.fillStyle = `rgb(${c})`; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 7, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      });
+    }
+    if ($("clLabels").checked) {
+      ctx.font = "600 12px system-ui"; ctx.textAlign = "center";
+      D.clusters.forEach((c, k) => {
+        if (!clOn[k]) return;
+        const [x, y] = project(clC[k][0], clC[k][1], clC[k][2]);
+        const w = ctx.measureText(c.label).width + 10;
+        ctx.fillStyle = "rgba(15,17,21,.75)"; ctx.fillRect(x - w / 2, y - 18, w, 17);
+        ctx.fillStyle = PALETTE[k % PALETTE.length]; ctx.fillText(c.label, x, y - 5);
+      });
+      ctx.textAlign = "start";
+    }
+    $("dateVal").textContent = fmt(+dateEl.value);
+    $("cwVal").textContent = $("cw").value + " дн.";
+    $("jwVal").textContent = $("jw").value + " дн.";
+    $("psVal").textContent = $("ps").value;
+    $("opVal").textContent = $("op").value;
+  }
+  let lastCents = null;
+
+  ["date", "cw", "jw", "ps", "op"].forEach(id => $(id).addEventListener("input", draw));
+  ["showCand", "showJob", "colorMode", "axes", "centroids", "clLabels"].forEach(id => $(id).addEventListener("change", draw));
+
+  let drag = null;
+  cv.addEventListener("mousedown", e => drag = { x: e.clientX, y: e.clientY, shift: e.shiftKey });
+  window.addEventListener("mouseup", () => drag = null);
+  window.addEventListener("mousemove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.shift) { panX += dx; panY += dy; }
+    else { yaw += dx * 0.008; pitch = Math.max(-1.5, Math.min(1.5, pitch + dy * 0.008)); }
+    draw();
+  });
+  cv.addEventListener("wheel", e => { e.preventDefault(); zoom *= Math.exp(-e.deltaY * 0.0015); zoom = Math.max(0.2, Math.min(20, zoom)); draw(); }, { passive: false });
+  $("reset").addEventListener("click", () => { yaw = 0.7; pitch = -0.35; zoom = 1; panX = panY = 0; draw(); });
+
+  let playing = null;
+  $("play").addEventListener("click", () => {
+    if (playing) { clearInterval(playing); playing = null; $("play").textContent = "▶ Прокрутить время"; return; }
+    $("play").textContent = "⏸ Пауза";
+    if (+dateEl.value >= dmax) dateEl.value = dmin + 30;
+    playing = setInterval(() => {
+      dateEl.value = Math.min(dmax, +dateEl.value + 14);
+      draw();
+      if (+dateEl.value >= dmax) $("play").click();
+    }, 80);
+  });
+
+  function tick() { if ($("rotate").checked && !drag) { yaw += 0.004; draw(); } requestAnimationFrame(tick); }
+  window.addEventListener("resize", resize);
+  resize(); tick();
+})();
+</script>
+</body>
+</html>
