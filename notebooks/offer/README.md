@@ -13,6 +13,7 @@
 6. [Совершенствование признаков, методики оценки и калибровки](offer_refinement.ipynb)
 7. [Контракт командной интеграции](offer_integration.ipynb)
 8. [Дополнительная оценка качества и устойчивости](offer_quality.ipynb)
+9. [Проверка новых вакансий и кандидатов](offer_entity_split.ipynb)
 
 ## Файлы
 
@@ -45,3 +46,9 @@ uv run python notebooks/offer/code/offer_quality.py --data-dir notebooks --outpu
 
 Сохранённые результаты не являются новой независимой оценкой. Итоговый выбор
 модели и замена артефактов выполняются отдельно после командного исследования.
+
+### Проверка новых вакансий и кандидатов
+
+- [Ноутбук с результатами](offer_entity_split.ipynb), [сводная таблица](results/entity_split/summary.csv), [пересечения](results/entity_split/overlap.csv).
+- Проверка сохранённых агрегатов: `uv run python notebooks/offer/code/offer_entity_split_checks.py --results notebooks/offer/results/entity_split --data-dir notebooks`.
+- Пересчёт с RF500: `uv run python notebooks/offer/code/offer_entity_split.py --data-dir notebooks --output ../offer_entity_split_rf500 --trees 500`. Сохранённое исследование использует RF120 и отдельно сравнивает модели без прогноза этапа.
