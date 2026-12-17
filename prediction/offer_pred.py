@@ -108,7 +108,7 @@ class ResearchOfferPredictor:
         directory=Path(model_dir)
         self.metadata=json.loads((directory/'offer_model_metadata.json').read_text(encoding='utf-8'))
         self.spec=json.loads((directory/'offer_preprocessing.json').read_text(encoding='utf-8'))
-        if self.metadata['schema_version']!=1 or self.metadata['model_version'] != MODEL_VERSION:
+        if self.metadata['schema_version']!=2 or self.metadata['model_version'] != MODEL_VERSION:
             raise ValueError('Неизвестная версия модели')
         for name,expected in self.metadata['feature_source_sha256'].items():
             actual=hashlib.sha256((OFFER_CODE/name).read_text(encoding='utf-8').encode('utf-8')).hexdigest()
@@ -143,7 +143,7 @@ def load_offer_model(model_dir=BASE_DIR):
 
 # Стабильный контракт для интерфейса, независимо от версии ML-модели.
 API_VERSION = 1
-MODEL_VERSION = 'offer-catboost-legacy-2020-22-v1'
+MODEL_VERSION = 'offer-catboost-90d-research-v2'
 MATCH_GROUPS = ('skills', 'llm_hard_skills', 'llm_programming_languages',
                 'llm_tools_technologies', 'llm_expertise_area', 'llm_job_category')
 RESULT_COLUMNS = ('match_score', 'match_groups_known', 'offer_probability',
