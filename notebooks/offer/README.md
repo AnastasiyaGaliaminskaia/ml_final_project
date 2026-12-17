@@ -14,6 +14,7 @@
 7. [Контракт командной интеграции](offer_integration.ipynb)
 8. [Дополнительная оценка качества и устойчивости](offer_quality.ipynb)
 9. [Проверка новых вакансий и кандидатов](offer_entity_split.ipynb)
+10. [Обогащение зарплатными признаками и LSA-навыками](offer_enrichment.ipynb)
 
 ## Файлы
 
@@ -52,3 +53,11 @@ uv run python notebooks/offer/code/offer_quality.py --data-dir notebooks --outpu
 - [Ноутбук с результатами](offer_entity_split.ipynb), [сводная таблица](results/entity_split/summary.csv), [пересечения](results/entity_split/overlap.csv).
 - Проверка сохранённых агрегатов: `uv run python notebooks/offer/code/offer_entity_split_checks.py --results notebooks/offer/results/entity_split --data-dir notebooks`.
 - Пересчёт с RF500: `uv run python notebooks/offer/code/offer_entity_split.py --data-dir notebooks --output ../offer_entity_split_rf500 --trees 500`. Сохранённое исследование использует RF120 и отдельно сравнивает модели без прогноза этапа.
+
+### Зарплатные признаки и векторное соответствие
+
+- [Ноутбук](offer_enrichment.ipynb), [сводная таблица](results/enrichment/summary.csv), [метрики по фолдам](results/enrichment/metrics.csv), [парные дельты](results/enrichment/deltas.csv), [параметры и контрольные суммы](results/enrichment/manifest.json).
+- Использованы идеи [зарплатных признаков](../interview_temporal/interview_salary_features.ipynb) и [LSA](../embeddings/skill_embeddings.ipynb). TF-IDF/SVD, импутация и масштабирование обучаются внутри фолдов; готовые глобальные эмбеддинги не используются.
+- Проверка: `uv run python notebooks/offer/code/offer_enrichment_checks.py --results notebooks/offer/results/enrichment --data-dir notebooks --reference notebooks/offer/results/entity_split`.
+- Воспроизведение (не требуется для просмотра): `uv run python notebooks/offer/code/offer_enrichment.py --data-dir notebooks --output ../offer_enrichment_recalculated --trees 120`.
+- Временной срез `new_both` исключает ID, встречавшиеся в обучении модели оффера; он не исключает дополнительно сущности из более раннего корпуса RF. Исследованные внешние фолды не являются независимым финальным тестом. Сервисные артефакты не изменены.

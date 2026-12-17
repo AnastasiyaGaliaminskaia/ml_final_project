@@ -1,0 +1,75 @@
+{
+  "seed": 262,
+  "trees": 120,
+  "stage": true,
+  "scheme": "all",
+  "variants": [
+    "base",
+    "salary_flags",
+    "salary_actual",
+    "salary_filled",
+    "salary_full",
+    "embedding",
+    "combined"
+  ],
+  "features": {
+    "base": [],
+    "salary_flags": [
+      "job_salary_given",
+      "job_daily_rate_given"
+    ],
+    "salary_actual": [
+      "job_salary_given",
+      "job_daily_rate_given",
+      "job_actual_log"
+    ],
+    "salary_filled": [
+      "job_salary_given",
+      "job_daily_rate_given",
+      "job_filled_log",
+      "job_salary_fallback"
+    ],
+    "salary_full": [
+      "job_salary_given",
+      "job_daily_rate_given",
+      "job_filled_log",
+      "job_salary_fallback",
+      "cand_salary_log",
+      "cand_salary_known",
+      "salary_ratio_log"
+    ],
+    "embedding": [
+      "cosine",
+      "embedding_known"
+    ],
+    "combined": [
+      "job_salary_given",
+      "job_daily_rate_given",
+      "job_filled_log",
+      "job_salary_fallback",
+      "cand_salary_log",
+      "cand_salary_known",
+      "salary_ratio_log",
+      "cosine",
+      "embedding_known"
+    ]
+  },
+  "horizon_days": 90,
+  "salary_range": [
+    15000,
+    250000
+  ],
+  "embedding": "TF-IDF min_df=5 + SVD32, fit train only, deduplicated entities",
+  "selection": "fixed exploratory variants; reused folds, no nested selection or untouched test",
+  "cohort_n": 30264,
+  "cohort_offers": 631,
+  "python": "3.13.5",
+  "sklearn": "1.8.0",
+  "catboost": "1.2.8",
+  "pandas": "2.2.3",
+  "input_sha256": {
+    "candidates.csv": "4328ceb1678757ce19b62105e97cca70759f38c332bef13cf9746badbbf3f692",
+    "jobs.csv": "5bcd9e4379e558b98418e2242d321757612a96887b934e0d3ece6eb4a9952628",
+    "history.csv": "0348bb0017156a91fe40fdd4346846982587940a0796dae3941da55312ade2a3"
+  }
+}
