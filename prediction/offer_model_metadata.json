@@ -1,29 +1,34 @@
 {
-  "schema_version": 1,
-  "configuration": "CB_recent",
+  "schema_version": 2,
+  "api_version": 1,
+  "model_version": "offer-catboost-90d-research-v2",
+  "probability_validated": false,
+  "quality_status": "research_only_temporal_generalization_not_confirmed",
+  "target": "recorded_offer_within_90_days",
+  "horizon_days": 90,
+  "configuration": "CB base",
+  "stage_used": false,
   "feature_set": "enriched",
-  "first_year": 2020,
-  "last_year": 2022,
-  "train_cutoff": "2023-01-01",
-  "calibration_year": 2023,
-  "calibration_cutoff": "2024-01-01",
-  "params": {
-    "depth": 4,
-    "iterations": 300
-  },
-  "test_year": 2024,
-  "test_cutoff": "2025-01-01",
-  "recent_cutoff": "2025-05-04",
-  "target": "recorded_offer_before_period_cutoff",
+  "salary_used": false,
+  "lsa_used": false,
+  "training_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "train_n": 30264,
+  "train_offers": 631,
+  "calibration_n": 30264,
+  "calibration_offers": 631,
   "calibration": {
-    "intercept": -2.0438413298307387,
-    "slope": 0.5656169931611499,
-    "fit_prior": 0.016158221302998967
+    "intercept": 0.7374207760731045,
+    "slope": 1.2017372273163398
   },
-  "train_n": 21066,
-  "train_offers": 409,
-  "calibration_n": 7736,
-  "calibration_offers": 125,
+  "calibration_method": "sigmoid on candidate-grouped OOF; final refit on all mature histories",
   "required_profile_fields": [
     "candidate_skills",
     "job_skills",
@@ -60,7 +65,144 @@
     "candidate_llm_job_category",
     "job_llm_job_category"
   ],
-  "encoded_features": 150,
+  "encoded_features": 183,
+  "params": {
+    "depth": 4,
+    "iterations": 300,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 40
+  },
+  "evaluation_summary": {
+    "candidate": {
+      "ap": 0.1167459667718736,
+      "rate": 0.0208498514740018,
+      "roc_auc": 0.7209289253608994,
+      "brier": 0.0195238255888229,
+      "logloss": 0.09251372852503,
+      "precision_at_10pct": 0.0746613809051866,
+      "recall_at_10pct": 0.3581659520048146,
+      "candidate_auc": 0.5687494798799607,
+      "candidate_hit1": 0.4141235790245691
+    },
+    "job": {
+      "ap": 0.1501919913057413,
+      "rate": 0.021544797897785,
+      "roc_auc": 0.6920811390916906,
+      "brier": 0.0197851009461889,
+      "logloss": 0.0947956059030352,
+      "precision_at_10pct": 0.0673568087028784,
+      "recall_at_10pct": 0.3112892304068774,
+      "candidate_auc": 0.6516975308641976,
+      "candidate_hit1": 0.6030864197530864
+    },
+    "joint": {
+      "ap": 0.1406019020196608,
+      "rate": 0.021544797897785,
+      "roc_auc": 0.6968918443470775,
+      "brier": 0.0199827767426042,
+      "logloss": 0.0952167744740434,
+      "precision_at_10pct": 0.0744306969610783,
+      "recall_at_10pct": 0.3436156744980274,
+      "candidate_auc": 0.6621913580246913,
+      "candidate_hit1": 0.6070987654320987
+    },
+    "temporal_2021": {
+      "ap": 0.041221746066557,
+      "rate": 0.0231438622477319,
+      "roc_auc": 0.6613692191053829,
+      "brier": 0.0226369655084129,
+      "logloss": 0.1107808237042084,
+      "precision_at_10pct": 0.0499075785582255,
+      "recall_at_10pct": 0.216,
+      "candidate_auc": 0.5664682539682538,
+      "candidate_hit1": 0.45
+    },
+    "baseline_2021": {
+      "ap": 0.0231438622477319,
+      "rate": 0.0231438622477319,
+      "roc_auc": 0.5,
+      "brier": 0.0229882492418477,
+      "logloss": 0.1155843814747029,
+      "precision_at_10pct": 0.0231438622477319,
+      "recall_at_10pct": 0.1001666358081836,
+      "candidate_auc": 0.5,
+      "candidate_hit1": 0.4014087301587301
+    },
+    "temporal_2022": {
+      "ap": 0.0514937683680812,
+      "rate": 0.0181997742663656,
+      "roc_auc": 0.6789980294326348,
+      "brier": 0.0178027906337577,
+      "logloss": 0.0893080794800126,
+      "precision_at_10pct": 0.0352609308885754,
+      "recall_at_10pct": 0.1937984496124031,
+      "candidate_auc": 0.548469387755102,
+      "candidate_hit1": 0.3877551020408163
+    },
+    "baseline_2022": {
+      "ap": 0.0181997742663656,
+      "rate": 0.0181997742663656,
+      "roc_auc": 0.5,
+      "brier": 0.0180667138870398,
+      "logloss": 0.0946994279553278,
+      "precision_at_10pct": 0.0181997742663656,
+      "recall_at_10pct": 0.1000282167042889,
+      "candidate_auc": 0.5,
+      "candidate_hit1": 0.3751700680272108
+    },
+    "temporal_2023": {
+      "ap": 0.026973429509788,
+      "rate": 0.016141429669485,
+      "roc_auc": 0.6374858630952381,
+      "brier": 0.0158414182635806,
+      "logloss": 0.0813428755131824,
+      "precision_at_10pct": 0.0291858678955453,
+      "recall_at_10pct": 0.1809523809523809,
+      "candidate_auc": 0.5632478632478632,
+      "candidate_hit1": 0.4871794871794871
+    },
+    "baseline_2023": {
+      "ap": 0.016141429669485,
+      "rate": 0.016141429669485,
+      "roc_auc": 0.5,
+      "brier": 0.0159880338253045,
+      "logloss": 0.0850242722409136,
+      "precision_at_10pct": 0.016141429669485,
+      "recall_at_10pct": 0.100076863950807,
+      "candidate_auc": 0.5,
+      "candidate_hit1": 0.412026862026862
+    },
+    "temporal_2024": {
+      "ap": 0.0093912207328001,
+      "rate": 0.0106007067137809,
+      "roc_auc": 0.4446563597083445,
+      "brier": 0.0105374507262193,
+      "logloss": 0.0602673249254958,
+      "precision_at_10pct": 0.0061443932411674,
+      "recall_at_10pct": 0.0579710144927536,
+      "candidate_auc": 0.3461538461538461,
+      "candidate_hit1": 0.2692307692307692
+    },
+    "baseline_2024": {
+      "ap": 0.0106007067137809,
+      "rate": 0.0106007067137809,
+      "roc_auc": 0.5,
+      "brier": 0.0106588292671227,
+      "logloss": 0.0633782564249625,
+      "precision_at_10pct": 0.0106007067137809,
+      "recall_at_10pct": 0.1000153633430634,
+      "candidate_auc": 0.5,
+      "candidate_hit1": 0.4358974358974358
+    }
+  },
+  "evaluation_note": "Переиспользованные исследовательские фолды; оценка калибровки внутри каждого train; не независимый тест. Финальный refit не оценивался на новой выборке.",
+  "limitations": [
+    "Нет записи об оффере ≠ отказ.",
+    "Статические профили без исторических снимков.",
+    "Временной сдвиг, неполнота регистрации и повторяющиеся вакансии.",
+    "Зарплатные признаки и LSA исследованы, но не используются в выбранном автономном артефакте.",
+    "Только исследовательское ранжирование, не решения о найме и не вероятностные веса зарплаты."
+  ],
   "versions": {
     "python": "3.13.5",
     "numpy": "2.3.5",
@@ -73,105 +215,12 @@
     "jobs.csv": "5bcd9e4379e558b98418e2242d321757612a96887b934e0d3ece6eb4a9952628",
     "history.csv": "0348bb0017156a91fe40fdd4346846982587940a0796dae3941da55312ade2a3"
   },
-  "sha256": {
-    "offer_model.cbm": "3ee198fed6df2fafc7aef5e3849892f1f5211e1661d875e71c1bf50a28c3552b",
-    "offer_preprocessing.json": "c5b80d1efe2e535e1fe42edb1b790f5e9aa52097292ef80be739c706921cdfd6"
-  },
-  "limitations": [
-    "Профили статические, исторические снимки отсутствуют.",
-    "Нет записи об оффере ≠ отказ.",
-    "Неодинаковый горизонт наблюдения.",
-    "Калибровка не гарантирует перенос на другой период.",
-    "Только исследовательское применение."
-  ],
-  "api_version": 1,
-  "model_version": "offer-catboost-legacy-2020-22-v1",
-  "probability_validated": false,
-  "quality_status": "failed_temporal_transfer_research_only",
-  "evaluation_summary": {
-    "validation_2023": {
-      "n": 7736,
-      "offers": 125,
-      "rate": 0.016158221302998967,
-      "ap": 0.03227235288098808,
-      "roc_auc": 0.627412429378531,
-      "brier": 0.01653796270562431,
-      "logloss": 0.08597058749317943,
-      "top_k": 774,
-      "precision_at_10pct": 0.029715762273901807,
-      "recall_at_10pct": 0.184,
-      "lift_at_10pct": 1.839049095607235
-    },
-    "test_2024": {
-      "year": 2024,
-      "cutoff": "2025-01-01",
-      "subset": "all",
-      "method": "calibrated",
-      "mean_prediction": 0.01416905869817421,
-      "ap_lift": 0.911607152352977,
-      "n": 7806,
-      "offers": 84,
-      "rate": 0.010760953112990008,
-      "ap": 0.009809761823936725,
-      "roc_auc": 0.44838109421442757,
-      "brier": 0.010716860864340719,
-      "logloss": 0.061465763809334294,
-      "top_k": 781,
-      "precision_at_10pct": 0.005121638924455826,
-      "recall_at_10pct": 0.047619047619047616,
-      "lift_at_10pct": 0.47594658862264494,
-      "candidates_with_both_outcomes": 17,
-      "hit_at_1": 0.4411764705882353,
-      "random_hit_at_1": 0.43333333333333335
-    },
-    "baseline_2024": {
-      "year": 2024,
-      "cutoff": "2025-01-01",
-      "subset": "all",
-      "method": "prior",
-      "mean_prediction": 0.01615822130299896,
-      "ap_lift": 1.0,
-      "n": 7806,
-      "offers": 84,
-      "rate": 0.010760953112990008,
-      "ap": 0.010760953112990008,
-      "roc_auc": 0.5,
-      "brier": 0.010674285505004924,
-      "logloss": 0.060507333795416805,
-      "top_k": 781,
-      "precision_at_10pct": 0.010760953112990008,
-      "recall_at_10pct": 0.1000512426338714,
-      "lift_at_10pct": 1.0,
-      "candidates_with_both_outcomes": 17,
-      "hit_at_1": 0.43333333333333335,
-      "random_hit_at_1": 0.43333333333333335
-    },
-    "diagnostic_2025": {
-      "year": 2025,
-      "cutoff": "2025-05-04",
-      "subset": "all",
-      "method": "calibrated",
-      "mean_prediction": 0.014474103115113277,
-      "ap_lift": 2.9212424209697847,
-      "n": 2582,
-      "offers": 21,
-      "rate": 0.008133230054221533,
-      "ap": 0.023759136653898325,
-      "roc_auc": 0.5687789367992414,
-      "brier": 0.00809490154411391,
-      "logloss": 0.04848237132626162,
-      "top_k": 259,
-      "precision_at_10pct": 0.02702702702702703,
-      "recall_at_10pct": 0.3333333333333333,
-      "lift_at_10pct": 3.3230373230373234,
-      "candidates_with_both_outcomes": 3,
-      "hit_at_1": 0.6666666666666666,
-      "random_hit_at_1": 0.36111111111111116
-    }
-  },
-  "evaluation_note": "Агрегаты ранее проведённого теста. 2024 и 2025 уже раскрыты; новая модель потребует новых независимых данных. Модель не переобучалась для интеграции.",
   "feature_source_sha256": {
     "offer_features.py": "81d0ce485db1d46d16b74f600a9be4c11f1f176c806279b6fbcab8e97d98f671",
     "offer_training.py": "a38a76c5dd6ef3eeff54b9118d16016684b6c306d236aa1aaeb212aeca6a7439"
+  },
+  "sha256": {
+    "offer_model.cbm": "aee9c9d74de8eb0c7e7a4683ca05783471543be530c1d9944e9192e24a8e6d3e",
+    "offer_preprocessing.json": "d78c66c6ce59d2b9cc06ce67a6fe2dce57567d1806cc654d602aae2524a90ae6"
   }
 }

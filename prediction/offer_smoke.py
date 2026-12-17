@@ -71,7 +71,12 @@ def run_checks():
             raise AssertionError('Некорректный ввод не отклонён')
     status = get_offer_status()
     assert status['api_version'] == 1 and status['probability_validated'] is False
-    assert status['evaluation_summary']['test_2024']['ap'] < status['evaluation_summary']['baseline_2024']['ap']
+    assert status['model_version'] == 'offer-catboost-90d-research-v2'
+    assert status['target'] == 'recorded_offer_within_90_days'
+    assert 'temporal_2024' in status['evaluation_summary']
+    # Зарплата, прогнозы этапов и фактические исходы не входят в выбранный артефакт.
+    pd.testing.assert_frame_equal(research, predict_offers(dict(candidate, actual_salary=50000, interview_probability=.9),
+        [dict(v, salary=100000, research_offer_score=.99) for v in vacancies], research=True))
     # Проверка обнаружения повреждения файла, не меняет оригинальный артефакт.
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)

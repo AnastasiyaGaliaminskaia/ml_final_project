@@ -1,0 +1,40 @@
+{
+  "selected": "CB base",
+  "cohort_n": 30264,
+  "offers": 631,
+  "horizon_days": 90,
+  "seed": 262,
+  "stage_used": false,
+  "salary_used": false,
+  "lsa_used": false,
+  "outer_folds": 13,
+  "calibration": "inner OOF within train (2-fold by relevant entities, all 2x2 blocks for joint; expanding earlier years for temporal)",
+  "bootstrap": "300 replicates per comparison; separate clustering by candidate and job; conditional on fixed predictions, no multiplicity correction",
+  "training_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "data_sha256": {
+    "candidates.csv": "4328ceb1678757ce19b62105e97cca70759f38c332bef13cf9746badbbf3f692",
+    "jobs.csv": "5bcd9e4379e558b98418e2242d321757612a96887b934e0d3ece6eb4a9952628",
+    "history.csv": "0348bb0017156a91fe40fdd4346846982587940a0796dae3941da55312ade2a3"
+  },
+  "artifact_sha256": {
+    "offer_model.cbm": "aee9c9d74de8eb0c7e7a4683ca05783471543be530c1d9944e9192e24a8e6d3e",
+    "offer_preprocessing.json": "d78c66c6ce59d2b9cc06ce67a6fe2dce57567d1806cc654d602aae2524a90ae6"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "catboost": "1.2.8"
+  },
+  "export_rows_checked": 30264,
+  "export_max_abs_error": 0.0
+}
